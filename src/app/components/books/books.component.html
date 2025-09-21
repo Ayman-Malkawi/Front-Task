@@ -1,0 +1,44 @@
+<h2>📚 Books</h2>
+
+<h3>{{ newBook.id === 0 ? 'Add New Book' : 'Edit Book' }}</h3>
+<form (ngSubmit)="newBook.id === 0 ? addBook() : updateBook()" #bookForm="ngForm">
+  <input [(ngModel)]="newBook.title" name="title" placeholder="Title" required>
+  <input [(ngModel)]="newBook.author" name="author" placeholder="Author" required>
+  <input [(ngModel)]="newBook.description" name="description" placeholder="Description">
+  <button type="submit">{{ newBook.id === 0 ? 'Add Book' : 'Update Book' }}</button>
+  <button type="button" (click)="resetForm()">Cancel</button>
+</form>
+
+<hr>
+
+<table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Description</th>
+      <th>Published Date</th>
+      <th>Categories</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let book of books">
+      <td>{{ book.id }}</td>
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.description }}</td>
+      <td>{{ book.publishedDate | date:'short' }}</td>
+      <td>
+        <ul>
+          <li *ngFor="let cat of book.categories">{{ cat.name }}</li>
+        </ul>
+      </td>
+      <td>
+        <button (click)="editBook(book)">✏️ Edit</button>
+        <button (click)="deleteBook(book.id)">🗑️ Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
